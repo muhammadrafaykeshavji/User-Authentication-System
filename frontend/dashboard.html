@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | User Authentication System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Dashboard is now fully public-facing for API manual testing.
+         No automatic redirection happens here. -->
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#b6a0ff",
+                        secondary: "#00affe",
+                        background: "#15052a",
+                        surface: "#15052a",
+                        "surface-variant": "#31194f",
+                        "on-surface": "#f0dfff",
+                        "on-surface-variant": "#b8a2d1",
+                        "outline": "#806d98",
+                        "outline-variant": "#514068"
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #15052a; }
+        .glass-panel {
+            background: rgba(49, 25, 79, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(128, 109, 152, 0.2);
+        }
+        .light-orb {
+            filter: blur(120px);
+            z-index: -1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Loading spinner */
+        .loader {
+            border: 3px solid rgba(182, 160, 255, 0.1);
+            border-bottom-color: #b6a0ff;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen relative flex flex-col overflow-x-hidden">
+
+    <!-- Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/15 rounded-full light-orb pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-secondary/15 rounded-full light-orb pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="w-full flex justify-between items-center px-8 py-6 bg-[#31194f]/40 backdrop-blur-xl border-b border-outline-variant/20 z-50 sticky top-0">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-2xl">blur_on</span>
+            <span class="text-xl font-black tracking-tighter text-on-surface bg-clip-text bg-gradient-to-r from-primary to-secondary">User Authentication System</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="header-user-welcome" class="text-sm font-semibold text-on-surface-variant mr-4 hidden md:block"></div>
+            <button id="logout-btn" class="flex items-center gap-2 text-on-surface-variant font-bold hover:text-white transition-colors bg-surface-variant/50 hover:bg-surface-variant px-4 py-2 rounded-lg border border-outline-variant/30">
+                <span>Log Out</span>
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col md:flex-row p-6 lg:p-12 gap-8 w-full max-w-[1600px] mx-auto relative z-10">
+        
+        <!-- Sidebar Controls -->
+        <aside class="w-full md:w-80 flex flex-col gap-4">
+            <div class="glass-panel rounded-2xl p-6 shadow-xl flex flex-col gap-6 sticky top-[100px]">
+                <h2 class="text-lg font-extrabold tracking-wide uppercase text-on-surface-variant border-b border-outline-variant/20 pb-4">Dashboard Controls</h2>
+                
+                <p class="text-sm text-on-surface-variant opacity-80 font-light mb-4">
+                    Select an action to interact with your secure data. Your session is securely managed.
+                </p>
+
+                <div class="flex flex-col gap-4">
+                    <button id="fetch-me-btn" class="w-full bg-gradient-to-r from-primary/80 to-primary text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all flex justify-between items-center px-6">
+                        <span>Get My Profile</span>
+                        <span class="material-symbols-outlined">person</span>
+                    </button>
+
+                    <button id="fetch-users-btn" class="w-full bg-gradient-to-r from-secondary/80 to-secondary text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-secondary/30 hover:scale-[1.02] active:scale-95 transition-all flex justify-between items-center px-6">
+                        <span>Get All Users</span>
+                        <span class="material-symbols-outlined">group</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Display Canvas -->
+        <section class="flex-grow flex flex-col gap-6 min-w-0">
+            
+            <!-- Dynamic Message Banner -->
+            <div id="alert-banner" class="hidden p-4 rounded-xl text-sm font-semibold shadow-lg backdrop-blur-md flex justify-between items-center border">
+                <span id="alert-text"></span>
+                <button onclick="document.getElementById('alert-banner').classList.add('hidden')" class="material-symbols-outlined hover:opacity-70">close</button>
+            </div>
+
+            <div class="glass-panel flex-grow rounded-2xl p-8 shadow-xl border border-outline-variant/30 min-h-[500px] flex flex-col">
+                <div class="flex justify-between items-center border-b border-outline-variant/20 pb-4 mb-6">
+                    <h2 id="result-title" class="text-2xl font-bold tracking-tight">Interactive Canvas</h2>
+                    <div id="loader" class="loader w-6 h-6 hidden"></div>
+                </div>
+
+                <div id="result-content" class="flex-grow flex items-center justify-center text-center">
+                    <div class="opacity-50 flex flex-col items-center gap-4">
+                        <span class="material-symbols-outlined text-6xl">travel_explore</span>
+                        <p class="text-lg">Select an action from the sidebar to fetch data.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-[#15052a] border-t border-outline-variant/10 py-6 mt-auto relative z-10">
+        <div class="w-full max-w-[1600px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-on-surface font-bold">User Authentication System</div>
+            <p class="text-sm text-on-surface-variant text-center md:text-left">© 2026 User Authentication System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Session Authentication Check ---
+        const token = localStorage.getItem('auth_token');
+        if (!token) {
+            window.location.href = '/login';
+        } else {
+            const userDataStr = localStorage.getItem('user');
+            if (userDataStr) {
+                try {
+                    const user = JSON.parse(userDataStr);
+                    document.getElementById('header-user-welcome').textContent = `Welcome, @${user.username}`;
+                    document.getElementById('header-user-welcome').classList.remove('hidden');
+                } catch(e) {}
+            }
+        }
+
+        // --- DOM Elements ---
+        const fetchMeBtn = document.getElementById('fetch-me-btn');
+        const fetchUsersBtn = document.getElementById('fetch-users-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        
+        const resultContent = document.getElementById('result-content');
+        const resultTitle = document.getElementById('result-title');
+        const loader = document.getElementById('loader');
+
+        const alertBanner = document.getElementById('alert-banner');
+        const alertText = document.getElementById('alert-text');
+
+        // --- Utilities ---
+        const showAlert = (message, isError = false) => {
+            alertText.textContent = message;
+            alertBanner.className = `p-4 rounded-xl text-sm font-semibold shadow-lg backdrop-blur-md flex justify-between items-center border text-white ${
+                isError ? 'bg-red-500/20 border-red-500/50 text-red-100' : 'bg-secondary/20 border-secondary/50 text-secondary-100'
+            }`;
+            alertBanner.classList.remove('hidden');
+        };
+
+        const executeFetch = async (url, title) => {
+            loader.classList.remove('hidden');
+            resultContent.innerHTML = '';
+            resultTitle.textContent = title;
+            alertBanner.classList.add('hidden');
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.status === 401 || response.status === 403) {
+                    localStorage.removeItem('auth_token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    renderData(title, data.data || data);
+                } else {
+                    showAlert(data.error || 'An error occurred fetching data', true);
+                    resultContent.innerHTML = `<p class="text-red-400">Error fetching ${title.toLowerCase()}</p>`;
+                }
+            } catch (error) {
+                showAlert('Network error communicating with the API', true);
+            } finally {
+                loader.classList.add('hidden');
+            }
+        };
+
+        // --- Render UI Components ---
+        const renderData = (type, data) => {
+            resultContent.classList.remove('items-center', 'justify-center', 'text-center');
+            
+            if (type === 'My Profile') {
+                const { first_name, last_name, username, email, gender, date_of_birth } = data;
+                resultContent.innerHTML = `
+                    <div class="bg-surface-variant/30 border border-outline-variant/20 rounded-xl p-8 max-w-2xl w-full mx-auto backdrop-blur-xl">
+                        <div class="flex items-center gap-6 mb-8">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-3xl font-black text-white uppercase shadow-lg shadow-primary/20">
+                                ${first_name.charAt(0)}${last_name.charAt(0)}
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-bold">${first_name} ${last_name}</h3>
+                                <p class="text-primary font-mono bg-primary/10 inline-block px-2 py-1 rounded-md mt-2">@${username}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-6 bg-surface-variant/20 rounded-xl border border-outline-variant/10">
+                            <div>
+                                <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Email</p>
+                                <p class="text-lg font-medium">${email}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Gender</p>
+                                <p class="text-lg font-medium capitalize">${gender || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Date of Birth</p>
+                                <p class="text-lg font-medium">${date_of_birth ? new Date(date_of_birth).toLocaleDateString() : 'N/A'}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'All Users') {
+                // Determine format
+                // API might return standard array
+                let users = Array.isArray(data) ? data : (data.users || []);
+                
+                if (users.length === 0) {
+                    resultContent.innerHTML = `<p class="text-center w-full mt-10">No users found.</p>`;
+                    return;
+                }
+
+                let cardsHtml = users.map(u => `
+                    <div class="bg-surface-variant/30 border border-outline-variant/20 hover:border-primary/40 rounded-xl p-6 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-surface-variant to-secondary flex items-center justify-center font-bold">
+                                ${(u.first_name || 'U')[0].toUpperCase()}
+                            </div>
+                            <span class="text-xs bg-outline-variant/30 text-on-surface px-2 py-1 rounded capitalize">${u.gender || '?'}</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">${u.first_name || ''} ${u.last_name || ''}</h4>
+                        <p class="text-primary text-sm font-mono mb-3">@${u.username}</p>
+                        <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">mail</span>
+                            ${u.email}
+                        </p>
+                    </div>
+                `).join('');
+
+                resultContent.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full auto-rows-max">
+                        ${cardsHtml}
+                    </div>
+                `;
+            }
+        };
+
+        // --- Event Listeners ---
+        fetchMeBtn.addEventListener('click', () => executeFetch('/api/v1/me', 'My Profile'));
+        fetchUsersBtn.addEventListener('click', () => executeFetch('/api/v1/users', 'All Users'));
+        
+        logoutBtn.addEventListener('click', async () => {
+            const btnOriginalText = logoutBtn.innerHTML;
+            logoutBtn.innerHTML = `Logging out...`;
+            
+            try {
+                if (token) {
+                    let userId = '';
+                    const userDataStr = localStorage.getItem('user');
+                    if (userDataStr) {
+                        try {
+                            userId = JSON.parse(userDataStr).id;
+                        } catch(e) {}
+                    }
+                    
+                    if (userId) {
+                        await fetch(`/api/v1/logout?user_id=${userId}`, {
+                            method: 'POST',
+                            headers: { 'Authorization': `Bearer ${token}` }
+                        });
+                    }
+                }
+            } catch(e) {}
+            
+            // Clear local storage and redirect
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+        });
+    </script>
+</body>
+</html>

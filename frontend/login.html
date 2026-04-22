@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Authentication System | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#b6a0ff",
+                    "tertiary-container": "#fd3e80",
+                    "primary-container": "#a98fff",
+                    "on-tertiary": "#48001c",
+                    "secondary": "#00affe",
+                    "on-secondary-container": "#f3f8ff",
+                    "on-secondary-fixed-variant": "#00567f",
+                    "on-surface-variant": "#b8a2d1",
+                    "surface-bright": "#381f59",
+                    "error-container": "#a70138",
+                    "surface-variant": "#31194f",
+                    "surface-container-high": "#2a1445",
+                    "surface-container-lowest": "#000000",
+                    "on-tertiary-fixed-variant": "#770033",
+                    "inverse-surface": "#fff7ff",
+                    "surface": "#15052a",
+                    "on-error": "#490013",
+                    "on-tertiary-fixed": "#380014",
+                    "error-dim": "#d73357",
+                    "tertiary": "#ff6c95",
+                    "surface-container-highest": "#31194f",
+                    "error": "#ff6e84",
+                    "on-primary": "#340090",
+                    "inverse-on-surface": "#5f4d76",
+                    "on-primary-fixed-variant": "#32008a",
+                    "surface-tint": "#b6a0ff",
+                    "outline-variant": "#514068",
+                    "tertiary-fixed": "#ff8fa9",
+                    "surface-container-low": "#1b0933",
+                    "on-tertiary-container": "#100003",
+                    "background": "#15052a",
+                    "on-primary-container": "#280072",
+                    "on-secondary": "#002a42",
+                    "secondary-fixed": "#a7d7ff",
+                    "tertiary-fixed-dim": "#ff769b",
+                    "primary-fixed-dim": "#9c7eff",
+                    "secondary-container": "#006493",
+                    "primary-fixed": "#a98fff",
+                    "tertiary-dim": "#ff6c95",
+                    "secondary-fixed-dim": "#86cbff",
+                    "surface-dim": "#15052a",
+                    "on-surface": "#f0dfff",
+                    "on-background": "#f0dfff",
+                    "on-secondary-fixed": "#003855",
+                    "primary-dim": "#7e51ff",
+                    "inverse-primary": "#6834eb",
+                    "outline": "#806d98",
+                    "secondary-dim": "#00a7f2",
+                    "on-primary-fixed": "#000000",
+                    "on-error-container": "#ffb2b9",
+                    "surface-container": "#230e3c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope", "sans-serif"],
+                    "body": ["Manrope", "sans-serif"],
+                    "label": ["Manrope", "sans-serif"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(49, 25, 79, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(128, 109, 152, 0.2);
+        }
+        .light-orb {
+            filter: blur(120px);
+            z-index: -1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col selection:bg-primary/30">
+<!-- Light Orbs Decoration -->
+<div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full light-orb"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-secondary/10 rounded-full light-orb"></div>
+<div class="fixed top-[20%] right-[15%] w-[300px] h-[300px] bg-tertiary/5 rounded-full light-orb"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-xl shadow-[0_40px_40px_rgba(56,31,89,0.1)]">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#b6a0ff] text-2xl">blur_on</span>
+<span class="text-xl font-black tracking-tighter text-[#f0dfff] bg-clip-text bg-gradient-to-r from-[#b6a0ff] to-[#00affe]">User Authentication System</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<!-- Navigation links hidden for focus in login -->
+</nav>
+<div class="flex items-center gap-4">
+<a href="/signup" class="text-[#b8a2d1] font-['Manrope'] tracking-tight font-bold text-lg hover:bg-[#31194f]/40 transition-all duration-300 px-4 py-2 rounded-lg">Sign Up</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center px-6 pt-24 pb-12">
+<div class="w-full max-w-xl">
+<!-- Editorial Heading -->
+<div class="mb-12 text-center md:text-left">
+<h1 class="text-[3.5rem] font-extrabold tracking-tighter leading-tight text-on-surface mb-2">
+                    Welcome <span class="text-primary">Back</span>
+</h1>
+<p class="text-on-surface-variant text-lg font-light max-w-md">
+                    Enter your credentials to access your ethereal workspace.
+                </p>
+</div>
+<!-- Login Glass Container -->
+<div class="glass-panel p-10 md:p-12 rounded-xl shadow-2xl relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+<div id="error-message" class="hidden bg-error-container/80 text-on-error-container p-4 rounded-xl text-sm font-semibold shadow-lg text-center absolute top-[-60px] left-0 right-0 z-20 backdrop-blur-md"></div>
+<form id="login-form" class="space-y-8 relative z-10">
+<div class="space-y-6">
+<!-- Email Input -->
+<div class="space-y-2">
+<label class="block text-primary text-xs font-bold tracking-widest uppercase pl-1">Email or Username</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">alternate_email</span>
+<input id="identifier" class="w-full bg-surface-container-lowest/20 border-none rounded-xl py-5 pl-14 pr-6 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all outline-none" placeholder="name@example.com or username" type="text" required/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-primary text-xs font-bold tracking-widest uppercase">Password</label>
+<a class="text-on-surface-variant text-[10px] hover:text-primary transition-colors uppercase tracking-widest" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input id="password" class="w-full bg-surface-container-lowest/20 border-none rounded-xl py-5 pl-14 pr-6 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all outline-none" placeholder="••••••••" type="password" required/>
+<button class="absolute right-5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="pt-4">
+<button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary py-5 rounded-xl text-on-primary font-bold text-lg shadow-lg hover:shadow-primary/20 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-3">
+                            Log In
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<p class="mt-8 text-center text-on-surface-variant text-sm">
+                Don't have an account? <a class="text-secondary font-bold hover:underline" href="/signup">Sign Up</a>
+</p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#15052a] mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-8 gap-4">
+<div class="font-['Manrope'] text-xs uppercase tracking-widest text-[#b8a2d1]">
+                © 2026 User Authentication System. All rights reserved.
+            </div>
+<div class="flex gap-8">
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-[#b8a2d1] hover:text-[#f0dfff] transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-[#b8a2d1] hover:text-[#f0dfff] transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-[#b8a2d1] hover:text-[#f0dfff] transition-colors opacity-80 hover:opacity-100" href="#">Help</a>
+</div>
+</div>
+</footer>
+<script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const identifier = document.getElementById('identifier').value;
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('error-message');
+        
+        errorDiv.classList.add('hidden');
+        errorDiv.textContent = '';
+        
+        try {
+            const response = await fetch('/api/v1/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ identifier, password })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                // Store the token and user info
+                localStorage.setItem('auth_token', data.data.token);
+                localStorage.setItem('user', JSON.stringify(data.data.user));
+                
+                // Show success UI update
+                document.querySelector('button[type="submit"]').innerHTML = 'Logged In! <span class="material-symbols-outlined ml-2">check</span>';
+                
+                // Redirect user to dashboard
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 500);
+            } else {
+                // Show error message
+                errorDiv.textContent = data.message || 'Login failed';
+                errorDiv.classList.remove('hidden');
+            }
+        } catch (error) {
+            errorDiv.textContent = 'An error occurred during log in.';
+            errorDiv.classList.remove('hidden');
+            console.error('Error:', error);
+        }
+    });
+
+    // Toggle password visibility
+    const pwInput = document.getElementById('password');
+    const toggleBtn = pwInput.nextElementSibling;
+    toggleBtn.addEventListener('click', () => {
+        const type = pwInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        pwInput.setAttribute('type', type);
+        toggleBtn.querySelector('span').textContent = type === 'password' ? 'visibility' : 'visibility_off';
+    });
+</script>
+</body></html>

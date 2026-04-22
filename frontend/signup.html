@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | User Authentication System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-dim": "#7e51ff",
+                        "primary-container": "#a98fff",
+                        "surface-container-highest": "#31194f",
+                        "outline-variant": "#514068",
+                        "primary-fixed-dim": "#9c7eff",
+                        "on-tertiary-fixed": "#380014",
+                        "on-error-container": "#ffb2b9",
+                        "surface-container-lowest": "#000000",
+                        "background": "#15052a",
+                        "surface-variant": "#31194f",
+                        "surface-container": "#230e3c",
+                        "on-tertiary-container": "#100003",
+                        "on-secondary-fixed-variant": "#00567f",
+                        "surface-tint": "#b6a0ff",
+                        "on-primary-container": "#280072",
+                        "tertiary-dim": "#ff6c95",
+                        "secondary-fixed-dim": "#86cbff",
+                        "secondary-container": "#006493",
+                        "on-error": "#490013",
+                        "on-secondary-fixed": "#003855",
+                        "on-primary": "#340090",
+                        "surface-container-high": "#2a1445",
+                        "secondary": "#00affe",
+                        "on-tertiary": "#48001c",
+                        "error-container": "#a70138",
+                        "inverse-surface": "#fff7ff",
+                        "on-secondary-container": "#f3f8ff",
+                        "surface": "#15052a",
+                        "on-background": "#f0dfff",
+                        "error-dim": "#d73357",
+                        "on-secondary": "#002a42",
+                        "inverse-on-surface": "#5f4d76",
+                        "secondary-dim": "#00a7f2",
+                        "inverse-primary": "#6834eb",
+                        "tertiary-fixed": "#ff8fa9",
+                        "primary": "#b6a0ff",
+                        "tertiary": "#ff6c95",
+                        "outline": "#806d98",
+                        "surface-dim": "#15052a",
+                        "surface-container-low": "#1b0933",
+                        "error": "#ff6e84",
+                        "secondary-fixed": "#a7d7ff",
+                        "on-tertiary-fixed-variant": "#770033",
+                        "on-primary-fixed-variant": "#32008a",
+                        "surface-bright": "#381f59",
+                        "tertiary-fixed-dim": "#ff769b",
+                        "on-surface": "#f0dfff",
+                        "tertiary-container": "#fd3e80",
+                        "on-primary-fixed": "#000000",
+                        "on-surface-variant": "#b8a2d1",
+                        "primary-fixed": "#a98fff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #15052a;
+        }
+        .glass-panel {
+            background: rgba(49, 25, 79, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(128, 109, 152, 0.2);
+        }
+        .light-orb {
+            filter: blur(100px);
+            z-index: -1;
+        }
+        /* Custom date picker color for dark mode */
+        input::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) saturate(5) hue-rotate(220deg);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen relative overflow-x-hidden flex flex-col">
+<!-- Background Orbs -->
+<div class="fixed light-orb w-[400px] h-[400px] rounded-full bg-tertiary/10 top-[-100px] left-[-100px]"></div>
+<div class="fixed light-orb w-[500px] h-[500px] rounded-full bg-secondary/10 bottom-[-100px] right-[-100px]"></div>
+<div class="fixed light-orb w-[300px] h-[300px] rounded-full bg-primary/5 top-[30%] right-[10%]"></div>
+<!-- TopAppBar Shell (Immutable from JSON) -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-8 py-4 bg-[#31194f]/40 backdrop-blur-xl z-50 shadow-[0_40px_40px_-15px_rgba(56,31,89,0.1)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#b6a0ff]" data-icon="blur_on">blur_on</span>
+<h1 class="text-[#f0dfff] text-xl font-black tracking-tighter">User Authentication System</h1>
+</div>
+<nav class="hidden md:flex gap-6">
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center pt-24 pb-12 px-6 relative z-10">
+<div class="w-full max-w-lg">
+<!-- Header Section -->
+<div class="mb-8 text-center md:text-left">
+<h2 class="text-5xl md:text-6xl font-extrabold tracking-tight text-on-surface mb-2">Create Account</h2>
+<p class="text-on-surface-variant body-md max-w-xs md:max-w-none mx-auto md:mx-0">Step into the nebula. Your creative editorial journey begins here.</p>
+</div>
+<!-- Signup Form Glass Panel -->
+<div class="glass-panel rounded-lg p-8 md:p-10 shadow-2xl">
+<div id="message-box" class="hidden p-4 rounded-xl text-sm font-semibold shadow-lg text-center absolute top-[-70px] left-0 right-0 z-20 backdrop-blur-md"></div>
+<form id="signup-form" class="space-y-6 relative z-10">
+<!-- Name Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">First Name</label>
+<input id="first_name" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl px-5 py-4 text-on-surface placeholder-on-surface-variant/40 focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="Aria" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">Last Name</label>
+<input id="last_name" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl px-5 py-4 text-on-surface placeholder-on-surface-variant/40 focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="Vesper" type="text"/>
+</div>
+</div>
+<!-- Username -->
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">Username</label>
+<div class="relative">
+<span class="absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant/40">@</span>
+<input id="username" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl pl-10 pr-5 py-4 text-on-surface placeholder-on-surface-variant/40 focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="aria_nebula" type="text"/>
+</div>
+</div>
+<!-- Email & Password -->
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">Email</label>
+<input id="email" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl px-5 py-4 text-on-surface placeholder-on-surface-variant/40 focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="hello@lume.design" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">Password</label>
+<input id="password" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl px-5 py-4 text-on-surface placeholder-on-surface-variant/40 focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- DOB & Gender -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">Date of Birth</label>
+<input id="date_of_birth" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl px-5 py-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all outline-none" type="date"/>
+</div>
+<div class="space-y-2">
+<label class="block text-primary text-xs font-semibold tracking-wider uppercase ml-4">Gender</label>
+<select id="gender" required class="w-full bg-surface-container-lowest/20 border-none rounded-xl px-5 py-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all outline-none appearance-none">
+<option class="bg-surface-container-high" disabled="" selected="" value="">Select Gender</option>
+<option class="bg-surface-container-high" value="male">Male</option>
+<option class="bg-surface-container-high" value="female">Female</option>
+<option class="bg-surface-container-high" value="other">Other</option>
+</select>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-gradient-to-br from-primary to-secondary text-on-primary-fixed font-bold text-lg py-5 rounded-xl shadow-lg active:scale-95 transition-transform duration-200 mt-4" type="submit">
+                        Sign Up
+                    </button>
+<p class="text-center text-on-surface-variant text-sm mt-6">
+                        Already have an account? <a class="text-primary-container font-semibold hover:underline" href="/login">Log In</a>
+</p>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer Shell (Immutable from JSON) -->
+<footer class="w-full bg-[#15052a] border-t border-outline-variant/10 py-6 mt-auto">
+<div class="w-full max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-[#f0dfff] font-bold">User Authentication System</div>
+<p class="font-manrope text-sm text-[#b8a2d1] text-center md:text-left">© 2026 User Authentication System. Designed in the Nebula.</p>
+<div class="flex gap-6">
+<a class="text-[#b8a2d1] hover:text-[#f0dfff] transition-colors text-sm" href="#">Privacy</a>
+<a class="text-[#b8a2d1] hover:text-[#f0dfff] transition-colors text-sm" href="#">Terms</a>
+<a class="text-[#b8a2d1] hover:text-[#f0dfff] transition-colors text-sm" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const first_name = document.getElementById('first_name').value;
+        const last_name = document.getElementById('last_name').value;
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const date_of_birth = document.getElementById('date_of_birth').value;
+        const gender = document.getElementById('gender').value;
+        
+        const msgBox = document.getElementById('message-box');
+        msgBox.classList.add('hidden');
+        msgBox.textContent = '';
+        msgBox.classList.remove('bg-error-container/80', 'text-on-error-container', 'bg-[#00affe]/80', 'text-[#003855]');
+        
+        try {
+            const response = await fetch('/api/v1/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    first_name,
+                    last_name,
+                    username,
+                    email,
+                    password,
+                    date_of_birth,
+                    gender
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                // Show success message
+                msgBox.textContent = 'Account created successfully! Redirecting to login...';
+                msgBox.classList.add('bg-[#00affe]/80', 'text-[#003855]');
+                msgBox.classList.remove('hidden');
+                document.querySelector('button[type="submit"]').innerHTML = 'Success <span class="material-symbols-outlined ml-2">check</span>';
+                
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 1500);
+            } else {
+                // Show error message
+                msgBox.textContent = data.message || 'Registration failed';
+                msgBox.classList.add('bg-error-container/80', 'text-on-error-container');
+                msgBox.classList.remove('hidden');
+            }
+        } catch (error) {
+            msgBox.textContent = 'A network error occurred. Please try again.';
+            msgBox.classList.add('bg-error-container/80', 'text-on-error-container');
+            msgBox.classList.remove('hidden');
+            console.error('Error:', error);
+        }
+    });
+
+    // Link "Explore" and "Journal" placeholder links if necessary, or just fix "Log In" anchor
+</script>
+</body></html>
